@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="web/">
+  <meta name="description" content="Interactive offline coupled pendulum studio and printable CAD kit for normal modes, energy exchange, and beat-period analysis.">
+  <meta property="og:title" content="CoupledPendulumLab - Normal Mode CAD Kit">
+  <meta property="og:description" content="Interactive offline coupled pendulum studio and printable CAD kit for normal modes, energy exchange, and beat-period analysis.">
+  <meta property="og:url" content="https://aariv.xyz/coupled-pendulum-lab/">
+  <meta property="og:image" content="https://aariv.xyz/coupled-pendulum-lab/docs/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://aariv.xyz/coupled-pendulum-lab/docs/og-preview.png">
+  <title>CoupledPendulumLab — Normal-Mode Energy-Beat Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>CoupledPendulumLab</h1>
+      <p>Normal-mode eigenfrequency and energy-beat exchange studio — fully offline</p>
+    </div>
+    <div class="badge">zero dependencies · local only</div>
+  </header>
+
+  <main>
+    <section class="panel controls" aria-label="simulation controls">
+      <label>Pendulum length L <output id="lengthOut">50 mm</output>
+        <input id="length" type="range" min="35" max="80" step="0.5" value="50">
+      </label>
+      <label>Bob mass m <output id="massOut">18 g</output>
+        <input id="mass" type="range" min="8" max="45" step="0.5" value="18">
+      </label>
+      <label>Bridge stiffness k <output id="stiffnessOut">2.4 N/m</output>
+        <input id="stiffness" type="range" min="0.4" max="8" step="0.1" value="2.4">
+      </label>
+      <label>Coupling height h/L <output id="heightOut">0.45</output>
+        <input id="heightRatio" type="range" min="0.15" max="0.85" step="0.01" value="0.45">
+      </label>
+      <label>Initial angle A <output id="angleOut">7 deg</output>
+        <input id="angle" type="range" min="2" max="14" step="0.25" value="7">
+      </label>
+      <label>Time scale <output id="speedOut">1.0×</output>
+        <input id="speed" type="range" min="0.2" max="3" step="0.1" value="1">
+      </label>
+      <div class="buttons">
+        <button id="pause">Pause</button>
+        <button id="reset">Reset</button>
+        <button id="exportStl">Export assembly STL</button>
+        <button id="exportSvg">Export SVG template</button>
+      </div>
+    </section>
+
+    <section class="panel readout" aria-label="normal mode readout">
+      <div><span>ω symmetric</span><strong id="omegaS">—</strong></div>
+      <div><span>ω antisymmetric</span><strong id="omegaA">—</strong></div>
+      <div><span>beat period</span><strong id="beat">—</strong></div>
+      <div><span>k effective</span><strong id="kEff">—</strong></div>
+      <div><span>total energy drift</span><strong id="drift">0</strong></div>
+    </section>
+
+    <section class="canvasWrap">
+      <canvas id="studio" width="1280" height="820" aria-label="coupled pendulum animation and plots"></canvas>
+    </section>
+
+    <section class="legend panel">
+      <span><i class="swatch a"></i>Pendulum A energy</span>
+      <span><i class="swatch b"></i>Pendulum B energy</span>
+      <span><i class="swatch total"></i>Total energy</span>
+      <span><i class="swatch qs"></i>(q₁+q₂)/2 symmetric mode</span>
+      <span><i class="swatch qa"></i>(q₁−q₂)/2 antisymmetric mode</span>
+    </section>
+  </main>
+
+  <footer>
+    CAD-render-only educational kit. No physical fabrication or performance claim is made by this page.
+  </footer>
+
+  <script src="../src/physics.js"></script>
+  <script src="../src/geometry.js"></script>
+  <script src="../src/stl.js"></script>
+  <script src="../src/svg-export.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
