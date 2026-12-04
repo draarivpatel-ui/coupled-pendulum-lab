@@ -1,0 +1,8 @@
+node_modules/
+*.log
+compile-stdout.txt
+compile-stderr.txt
+openscad-compile-probe.stl
+inspection.stl
+.DS_Store
+Thumbs.db

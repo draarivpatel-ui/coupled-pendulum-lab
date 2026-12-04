@@ -1,0 +1,283 @@
+{
+  "generator": "CoupledPendulumLab pure-Node binary STL generator",
+  "units": "mm",
+  "params": {
+    "baseWidth": 160,
+    "baseDepth": 90,
+    "baseThickness": 6,
+    "frameInsetX": 64,
+    "frameThickness": 8,
+    "frameWidth": 68,
+    "frameHeight": 76,
+    "beamLength": 124,
+    "beamDepth": 12,
+    "beamBottomZ": 68,
+    "beamTopZ": 76,
+    "pivotX": 20,
+    "pivotZ": 71.5,
+    "pendulumLength": 50,
+    "pendulumThickness": 6,
+    "rodWidth": 4,
+    "pivotTabWidth": 5,
+    "bobRadius": 11,
+    "cavityWidth": 8,
+    "cavityCeilingZ": -54,
+    "clearance": 0.35,
+    "wallThickness": 2.4,
+    "heightRatio": 0.45,
+    "bridgeWidth": 2.4,
+    "bridgeDepth": 3,
+    "bridgeAmplitude": 2.4,
+    "bridgeWaves": 3,
+    "bridgeSpan": 32,
+    "bedWidth": 180,
+    "bedDepth": 180
+  },
+  "files": [
+    {
+      "file": "base-plate.stl",
+      "triangles": 100,
+      "role": "base-plate"
+    },
+    {
+      "file": "left-a-frame.stl",
+      "triangles": 32,
+      "role": "left-a-frame"
+    },
+    {
+      "file": "right-a-frame.stl",
+      "triangles": 32,
+      "role": "right-a-frame"
+    },
+    {
+      "file": "twin-v-notch-saddle-beam.stl",
+      "triangles": 36,
+      "role": "twin-v-notch-saddle-beam"
+    },
+    {
+      "file": "pendulum-a.stl",
+      "triangles": 340,
+      "role": "pendulum-a"
+    },
+    {
+      "file": "pendulum-b.stl",
+      "triangles": 340,
+      "role": "pendulum-b"
+    },
+    {
+      "file": "serpentine-coupling-bridge.stl",
+      "triangles": 796,
+      "role": "serpentine-coupling-bridge"
+    },
+    {
+      "file": "pivot-pin-a.stl",
+      "triangles": 128,
+      "role": "pivot-pin-a"
+    },
+    {
+      "file": "pivot-pin-b.stl",
+      "triangles": 128,
+      "role": "pivot-pin-b"
+    },
+    {
+      "file": "assembly.stl",
+      "triangles": 1932,
+      "role": "coupled-pendulum-assembly"
+    },
+    {
+      "file": "layout-template.svg",
+      "triangles": 0,
+      "role": "deterministic-layout-template"
+    }
+  ],
+  "checks": {
+    "valid": true,
+    "totalTriangles": 1932,
+    "constraints": {
+      "clearance": 0.35,
+      "clearancePass": true,
+      "minimumWall": 2.4,
+      "wallPass": true,
+      "bedWidth": 160,
+      "bedDepth": 90,
+      "bedPass": true,
+      "slotX": 8.7,
+      "slotY": 68.7,
+      "edgeMarginX": 11.650000000000006,
+      "edgeMarginY": 10.649999999999999,
+      "heightRatio": 0.45,
+      "couplingHeight": 22.5,
+      "couplingHeightPass": true
+    },
+    "assembly": {
+      "valid": true,
+      "manifold": true,
+      "positiveVolume": true,
+      "triangleCount": 1932,
+      "degenerateTriangles": 0,
+      "bounds": {
+        "minX": -80,
+        "maxX": 80,
+        "minY": -45,
+        "maxY": 45,
+        "minZ": 0,
+        "maxZ": 76
+      }
+    },
+    "meshes": [
+      {
+        "name": "base-plate",
+        "valid": true,
+        "manifold": true,
+        "positiveVolume": true,
+        "triangleCount": 100,
+        "degenerateTriangles": 0,
+        "closedVolume": 79227.71999999997,
+        "bounds": {
+          "minX": -80,
+          "maxX": 80,
+          "minY": -45,
+          "maxY": 45,
+          "minZ": 0,
+          "maxZ": 6
+        }
+      },
+      {
+        "name": "left-a-frame",
+        "valid": true,
+        "manifold": true,
+        "positiveVolume": true,
+        "triangleCount": 32,
+        "degenerateTriangles": 0,
+        "closedVolume": 25344,
+        "bounds": {
+          "minX": -68,
+          "maxX": -60,
+          "minY": -34,
+          "maxY": 34,
+          "minZ": 0,
+          "maxZ": 68
+        }
+      },
+      {
+        "name": "right-a-frame",
+        "valid": true,
+        "manifold": true,
+        "positiveVolume": true,
+        "triangleCount": 32,
+        "degenerateTriangles": 0,
+        "closedVolume": 25344,
+        "bounds": {
+          "minX": 60,
+          "maxX": 68,
+          "minY": -34,
+          "maxY": 34,
+          "minZ": 0,
+          "maxZ": 68
+        }
+      },
+      {
+        "name": "twin-v-notch-saddle-beam",
+        "valid": true,
+        "manifold": true,
+        "positiveVolume": true,
+        "triangleCount": 36,
+        "degenerateTriangles": 0,
+        "closedVolume": 11424,
+        "bounds": {
+          "minX": -62,
+          "maxX": 62,
+          "minY": -6,
+          "maxY": 6,
+          "minZ": 68,
+          "maxZ": 76
+        }
+      },
+      {
+        "name": "pendulum-a",
+        "valid": true,
+        "manifold": true,
+        "positiveVolume": true,
+        "triangleCount": 340,
+        "degenerateTriangles": 0,
+        "closedVolume": 2949.613954930851,
+        "bounds": {
+          "minX": -30.999233682402163,
+          "maxX": -9.000379094786163,
+          "minY": -3,
+          "maxY": 3,
+          "minZ": 11.253049234040404,
+          "maxZ": 73
+        }
+      },
+      {
+        "name": "pendulum-b",
+        "valid": true,
+        "manifold": true,
+        "positiveVolume": true,
+        "triangleCount": 340,
+        "degenerateTriangles": 0,
+        "closedVolume": 2949.613954930845,
+        "bounds": {
+          "minX": 9.000766317597837,
+          "maxX": 30.99962090521384,
+          "minY": -3,
+          "maxY": 3,
+          "minZ": 11.253049234040404,
+          "maxZ": 73
+        }
+      },
+      {
+        "name": "serpentine-coupling-bridge",
+        "valid": true,
+        "manifold": true,
+        "positiveVolume": true,
+        "triangleCount": 796,
+        "degenerateTriangles": 0,
+        "closedVolume": 1087.4039747203037,
+        "bounds": {
+          "minX": -24,
+          "maxX": 24,
+          "minY": -4,
+          "maxY": 4,
+          "minZ": 45.4,
+          "maxZ": 52.6
+        }
+      },
+      {
+        "name": "pivot-pin-a",
+        "valid": true,
+        "manifold": true,
+        "positiveVolume": true,
+        "triangleCount": 128,
+        "degenerateTriangles": 0,
+        "closedVolume": 224.74405096258408,
+        "bounds": {
+          "minX": -22,
+          "maxX": -18,
+          "minY": -9,
+          "maxY": 9,
+          "minZ": 69.5,
+          "maxZ": 73.5
+        }
+      },
+      {
+        "name": "pivot-pin-b",
+        "valid": true,
+        "manifold": true,
+        "positiveVolume": true,
+        "triangleCount": 128,
+        "degenerateTriangles": 0,
+        "closedVolume": 224.74405096258323,
+        "bounds": {
+          "minX": 18,
+          "maxX": 22,
+          "minY": -9,
+          "maxY": 9,
+          "minZ": 69.5,
+          "maxZ": 73.5
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "coupled-pendulum-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency coupled-pendulum normal-mode laboratory, printable CAD kit, and offline Canvas studio",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "generate": "node src/generate-stl.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

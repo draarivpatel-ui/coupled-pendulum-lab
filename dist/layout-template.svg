@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="184mm" height="126mm" viewBox="0 0 184 126">
+  <desc>CoupledPendulumLab deterministic base layout and coupling-height template</desc>
+  <rect fill="none" height="125.5" stroke="#999" stroke-width="0.25" width="183.5" x="0.25" y="0.25"/>
+  <rect fill="none" height="90" stroke="#111" stroke-width="0.55" width="160" x="12" y="12"/>
+  <rect fill="none" height="68.7" stroke="#0a57a4" stroke-dasharray="2 1" stroke-width="0.45" width="8.7" x="23.65" y="22.65"/>
+  <text x="23.65" y="21.15" font-family="monospace" font-size="3.2" fill="#222">A-frame mortise, clearance 0.35 mm</text>
+  <rect fill="none" height="68.7" stroke="#0a57a4" stroke-dasharray="2 1" stroke-width="0.45" width="8.7" x="151.65" y="22.65"/>
+  <text x="151.65" y="21.15" font-family="monospace" font-size="3.2" fill="#222">A-frame mortise, clearance 0.35 mm</text>
+  <circle cx="72" cy="57" fill="none" r="1.2" stroke="#b00020" stroke-width="0.4"/>
+  <line stroke="#b00020" stroke-width="0.28" x1="69.2" x2="74.8" y1="57" y2="57"/>
+  <line stroke="#b00020" stroke-width="0.28" x1="72" x2="72" y1="54.2" y2="59.8"/>
+  <circle cx="112" cy="57" fill="none" r="1.2" stroke="#b00020" stroke-width="0.4"/>
+  <line stroke="#b00020" stroke-width="0.28" x1="109.2" x2="114.8" y1="57" y2="57"/>
+  <line stroke="#b00020" stroke-width="0.28" x1="112" x2="112" y1="54.2" y2="59.8"/>
+  <line stroke="#4d7c0f" stroke-width="0.45" x1="72" x2="112" y1="65" y2="65"/>
+  <text x="72" y="69" font-family="monospace" font-size="3.2" fill="#222">rod center spacing 40 mm</text>
+  <text x="12" y="118" font-family="monospace" font-size="3.2" fill="#222">Coupling attachment: h/L=0.45, h=22.5 mm, bridge z=49 mm</text>
+  <text x="12" y="122" font-family="monospace" font-size="3.2" fill="#222">Scale 1:1 when printed at 100%; generated deterministically by CoupledPendulumLab</text>
+</svg>
