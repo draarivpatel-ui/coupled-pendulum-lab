@@ -215,6 +215,19 @@
     };
   }
 
+  function printOrientMesh(mesh, rotateXForFlatPrint) {
+    const copy = transformMesh(mesh, (v) => rotateXForFlatPrint
+      ? { x: v.x, y: -v.z, z: v.y }
+      : { x: v.x, y: v.y, z: v.z });
+    copy.name = mesh.name;
+    let zMin = Infinity;
+    for (const triangle of copy.triangles) {
+      for (const v of triangle.vertices) zMin = Math.min(zMin, v.z);
+    }
+    if (zMin !== 0) translateMesh(copy, 0, 0, -zMin);
+    return orientMeshPositive(copy);
+  }
+
   function orientMeshPositive(mesh) {
     if (signedVolumeTriangles(mesh.triangles) < 0) {
       mesh.triangles = mesh.triangles.map((triangle) => ({ vertices: [triangle.vertices[0], triangle.vertices[2], triangle.vertices[1]] }));
@@ -517,8 +530,8 @@
       });
     }
     const halfWidth = p.bridgeWidth / 2;
-    const left = [];
-    const right = [];
+    const upperOffsets = [];
+    const lowerOffsets = [];
     for (let i = 0; i < center.length; i += 1) {
       const prev = center[Math.max(0, i - 1)];
       const next = center[Math.min(center.length - 1, i + 1)];
@@ -527,22 +540,61 @@
       const len = Math.hypot(tx, ty) || 1;
       const nx = -ty / len;
       const ny = tx / len;
-      left.push({ x: center[i].x + nx * halfWidth, y: center[i].y + ny * halfWidth });
-      right.push({ x: center[i].x - nx * halfWidth, y: center[i].y - ny * halfWidth });
+      upperOffsets.push({ x: center[i].x + nx * halfWidth, y: center[i].y + ny * halfWidth });
+      lowerOffsets.push({ x: center[i].x - nx * halfWidth, y: center[i].y - ny * halfWidth });
     }
-    return cleanPolygon(left.concat(right.reverse()));
+
+    function interpolate(polyline, x) {
+      for (let i = 0; i < polyline.length - 1; i += 1) {
+        const a = polyline[i];
+        const b = polyline[i + 1];
+        if (x >= a.x - 1e-10 && x <= b.x + 1e-10) {
+          const t = (x - a.x) / (b.x - a.x);
+          return a.y + (b.y - a.y) * t;
+        }
+      }
+      throw new Error('serpentine boundary interpolation outside polyline');
+    }
+
+    function cropPolyline(polyline, xMin, xMax) {
+      const cropped = [{ x: xMin, y: interpolate(polyline, xMin) }];
+      for (const point of polyline) {
+        if (point.x > xMin + 1e-10 && point.x < xMax - 1e-10) cropped.push({ x: point.x, y: point.y });
+      }
+      cropped.push({ x: xMax, y: interpolate(polyline, xMax) });
+      return cropped;
+    }
+
+    const upperExtended = upperOffsets.concat([lowerOffsets[lowerOffsets.length - 1]]);
+    const lowerExtended = [upperOffsets[0]].concat(lowerOffsets);
+    const upper = cropPolyline(upperExtended, -halfSpan, halfSpan);
+    const lower = cropPolyline(lowerExtended, -halfSpan, halfSpan);
+    const clampInnerX = halfSpan;
+    const clampOuterX = halfSpan + 8;
+    const clampTop = zc + 3;
+    const clampBottom = zc - 3;
+    const points = [
+      { x: -clampOuterX, y: clampTop },
+      { x: -clampInnerX, y: clampTop },
+      { x: -clampInnerX, y: upper[0].y }
+    ];
+    for (let i = 1; i < upper.length; i += 1) points.push({ x: upper[i].x, y: upper[i].y });
+    points.push(
+      { x: clampInnerX, y: clampTop },
+      { x: clampOuterX, y: clampTop },
+      { x: clampOuterX, y: clampBottom },
+      { x: clampInnerX, y: clampBottom },
+      { x: clampInnerX, y: lower[lower.length - 1].y }
+    );
+    for (let i = lower.length - 2; i >= 0; i -= 1) points.push({ x: lower[i].x, y: lower[i].y });
+    points.push({ x: -clampInnerX, y: clampBottom }, { x: -clampOuterX, y: clampBottom });
+    return cleanPolygon(points);
   }
 
   function makeCouplingBridge(paramsInput) {
     const p = numericDefaults(paramsInput);
-    const zc = p.pivotZ - p.heightRatio * p.pendulumLength;
-    const ribbon = extrudeProfileXZ(serpentineRibbonProfile(p), p.bridgeDepth);
-    const clampX = p.pivotX;
-    const clampY = Math.max(8, p.pendulumThickness + 2);
-    const clampZ = 6;
-    const leftClamp = makeBox(-clampX - 4, -clampX + 4, -clampY / 2, clampY / 2, zc - clampZ / 2, zc + clampZ / 2);
-    const rightClamp = makeBox(clampX - 4, clampX + 4, -clampY / 2, clampY / 2, zc - clampZ / 2, zc + clampZ / 2);
-    const mesh = mergeMeshes([ribbon, leftClamp, rightClamp], 'serpentine-coupling-bridge');
+    const mesh = extrudeProfileXZ(serpentineRibbonProfile(p), p.bridgeDepth);
+    mesh.name = 'serpentine-coupling-bridge';
     return mesh;
   }
 
@@ -559,9 +611,20 @@
     pinA.name = 'pivot-pin-a';
     const pinB = makeCylinderY(p.pivotX, 0, p.pivotZ, 2, 18, 32);
     pinB.name = 'pivot-pin-b';
-    const parts = [base, leftFrame, rightFrame, beam, pendulumA, pendulumB, bridge, pinA, pinB];
-    const assembly = mergeMeshes(parts, 'coupled-pendulum-assembly');
-    return { params: p, parts, assembly };
+    const assemblyParts = [base, leftFrame, rightFrame, beam, pendulumA, pendulumB, bridge, pinA, pinB];
+    const parts = [
+      printOrientMesh(base, false),
+      printOrientMesh(leftFrame, false),
+      printOrientMesh(rightFrame, false),
+      printOrientMesh(beam, false),
+      printOrientMesh(pendulumA, true),
+      printOrientMesh(pendulumB, true),
+      printOrientMesh(bridge, true),
+      printOrientMesh(pinA, true),
+      printOrientMesh(pinB, true)
+    ];
+    const assembly = mergeMeshes(assemblyParts, 'coupled-pendulum-assembly-preview');
+    return { params: p, parts, assemblyParts, assembly };
   }
 
   function vertexKey(v) {

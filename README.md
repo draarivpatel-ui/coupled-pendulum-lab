@@ -105,7 +105,7 @@ node src/generate-stl.js \
   --out dist-custom
 ```
 
-The generator writes individual part STL files, `assembly.stl`, `layout-template.svg`, and `manifest.json`. The manifest records triangle counts, manifold checks, positive-volume checks, bounds, clearance, wall thickness, and bed-fit results. Generation exits nonzero if a guardrail fails.
+The generator writes individual print-seated part STL files, the non-printable `assembly-preview.stl`, `layout-template.svg`, and `manifest.json`. The manifest records triangle counts, manifold checks, positive-volume checks, bounds, clearance, wall thickness, and bed-fit results. Generation exits nonzero if a guardrail fails.
 
 ## Open the offline interactive studio
 
@@ -115,7 +115,7 @@ Open:
 web/index.html
 ```
 
-directly in a browser. The studio uses only local files and HTML5 Canvas. It animates energy exchange between Pendulum A and Pendulum B, plots individual and total mechanical energy, plots `(q1+q2)/2` and `(q1-q2)/2`, reports both eigenfrequencies and beat period, and exports the parametric assembly STL and SVG template locally.
+directly in a browser. The studio uses only local files and HTML5 Canvas. It animates energy exchange between Pendulum A and Pendulum B, plots individual and total mechanical energy, plots `(q1+q2)/2` and `(q1-q2)/2`, reports both eigenfrequencies and beat period, and exports the parametric assembly-preview STL and SVG template locally.
 
 ## OpenSCAD companion
 

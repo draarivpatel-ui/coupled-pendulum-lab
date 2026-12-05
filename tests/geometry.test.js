@@ -27,6 +27,7 @@ test('every printable part is watertight, nondegenerate, and positive volume', (
     assert.equal(report.degenerateTriangles, 0, mesh.name);
     assert.equal(report.positiveVolume, true, mesh.name);
     assert.ok(report.closedVolume > 1, mesh.name);
+    assert.equal(report.bounds.minZ, 0, mesh.name);
   }
 });
 
@@ -93,8 +94,8 @@ test('geometry generation is deterministic byte-for-byte at the vertex level', (
 test('coupling bridge height follows tunable h/L ratio', () => {
   const low = geometry.generateKit({ heightRatio: 0.25 });
   const high = geometry.generateKit({ heightRatio: 0.75 });
-  const lowBridge = low.parts.find((mesh) => mesh.name === 'serpentine-coupling-bridge');
-  const highBridge = high.parts.find((mesh) => mesh.name === 'serpentine-coupling-bridge');
+  const lowBridge = low.assemblyParts.find((mesh) => mesh.name === 'serpentine-coupling-bridge');
+  const highBridge = high.assemblyParts.find((mesh) => mesh.name === 'serpentine-coupling-bridge');
   const lz = geometry.validateMesh(lowBridge).bounds.minZ;
   const hz = geometry.validateMesh(highBridge).bounds.minZ;
   assert.ok(hz < lz - 15, `expected larger h/L bridge ${hz} to sit lower than low-ratio bridge ${lz}`);

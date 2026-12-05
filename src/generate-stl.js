@@ -101,7 +101,7 @@ function main() {
   }
 
   for (const mesh of kit.parts) writeMesh(mesh, mesh.name + '.stl');
-  writeMesh(kit.assembly, 'assembly.stl');
+  writeMesh(kit.assembly, 'assembly-preview.stl');
   fs.writeFileSync(path.join(outDir, 'layout-template.svg'), generateTemplateSVG(kit.params));
   manifest.files.push({ file: 'layout-template.svg', triangles: 0, role: 'deterministic-layout-template' });
   fs.writeFileSync(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');

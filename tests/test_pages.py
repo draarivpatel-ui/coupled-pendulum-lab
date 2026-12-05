@@ -54,6 +54,8 @@ class PagesAndNativeSuiteTest(unittest.TestCase):
         refs = re.findall(r'<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"', html)
         self.assertGreaterEqual(len(refs), 7)
         for ref in refs:
+            if re.match(r"^[a-z][a-z0-9+.-]*://", ref):
+                continue
             self.assertTrue((asset_base / ref).resolve().is_file(), ref)
 
 

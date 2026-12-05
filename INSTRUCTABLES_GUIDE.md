@@ -82,7 +82,7 @@ A parametric variation can be generated without editing source code:
 node src/generate-stl.js --height-ratio 0.55 --pendulum-length 52 --out dist-h055
 ```
 
-The output directory contains individual binary STL files, an assembly STL, a layout SVG, and a machine-readable manifest. The manifest is part of the evidence trail: it records geometry bounds, mesh validity, triangle counts, clearance, wall thickness, and bed fit.
+The output directory contains individual print-seated binary STL files, a non-printable assembly-preview STL, a layout SVG, and a machine-readable manifest. The manifest is part of the evidence trail: it records geometry bounds, mesh validity, triangle counts, clearance, wall thickness, and bed fit.
 
 ## Step 4 — Inspect the OpenSCAD companion
 

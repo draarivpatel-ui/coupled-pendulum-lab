@@ -80,6 +80,7 @@ test('CLI generation writes STLs, SVG template, and passing manifest', (t) => {
   const manifest = JSON.parse(fs.readFileSync(path.join(tmp, 'manifest.json'), 'utf8'));
   assert.equal(manifest.checks.valid, true);
   assert.equal(manifest.files.length, 11);
+  assert.ok(manifest.files.some((file) => file.file === 'assembly-preview.stl'));
   assert.equal(manifest.params.heightRatio, 0.5);
   for (const entry of manifest.files.filter((file) => file.file.endsWith('.stl'))) {
     const bytes = fs.readFileSync(path.join(tmp, entry.file));

@@ -80,9 +80,9 @@
       "role": "pivot-pin-b"
     },
     {
-      "file": "assembly.stl",
+      "file": "assembly-preview.stl",
       "triangles": 1932,
-      "role": "coupled-pendulum-assembly"
+      "role": "coupled-pendulum-assembly-preview"
     },
     {
       "file": "layout-template.svg",
@@ -189,8 +189,8 @@
           "maxX": 62,
           "minY": -6,
           "maxY": 6,
-          "minZ": 68,
-          "maxZ": 76
+          "minZ": 0,
+          "maxZ": 8
         }
       },
       {
@@ -200,14 +200,14 @@
         "positiveVolume": true,
         "triangleCount": 340,
         "degenerateTriangles": 0,
-        "closedVolume": 2949.613954930851,
+        "closedVolume": 2949.61395493085,
         "bounds": {
           "minX": -30.999233682402163,
           "maxX": -9.000379094786163,
-          "minY": -3,
-          "maxY": 3,
-          "minZ": 11.253049234040404,
-          "maxZ": 73
+          "minY": -73,
+          "maxY": -11.253049234040404,
+          "minZ": 0,
+          "maxZ": 6
         }
       },
       {
@@ -217,14 +217,14 @@
         "positiveVolume": true,
         "triangleCount": 340,
         "degenerateTriangles": 0,
-        "closedVolume": 2949.613954930845,
+        "closedVolume": 2949.6139549308455,
         "bounds": {
           "minX": 9.000766317597837,
           "maxX": 30.99962090521384,
-          "minY": -3,
-          "maxY": 3,
-          "minZ": 11.253049234040404,
-          "maxZ": 73
+          "minY": -73,
+          "maxY": -11.253049234040404,
+          "minZ": 0,
+          "maxZ": 6
         }
       },
       {
@@ -234,14 +234,14 @@
         "positiveVolume": true,
         "triangleCount": 796,
         "degenerateTriangles": 0,
-        "closedVolume": 1087.4039747203037,
+        "closedVolume": 601.4289181945212,
         "bounds": {
           "minX": -24,
           "maxX": 24,
-          "minY": -4,
-          "maxY": 4,
-          "minZ": 45.4,
-          "maxZ": 52.6
+          "minY": -52.6,
+          "maxY": -45.4,
+          "minZ": 0,
+          "maxZ": 3
         }
       },
       {
@@ -251,14 +251,14 @@
         "positiveVolume": true,
         "triangleCount": 128,
         "degenerateTriangles": 0,
-        "closedVolume": 224.74405096258408,
+        "closedVolume": 224.7440509625826,
         "bounds": {
           "minX": -22,
           "maxX": -18,
-          "minY": -9,
-          "maxY": 9,
-          "minZ": 69.5,
-          "maxZ": 73.5
+          "minY": -73.5,
+          "maxY": -69.5,
+          "minZ": 0,
+          "maxZ": 18
         }
       },
       {
@@ -268,14 +268,14 @@
         "positiveVolume": true,
         "triangleCount": 128,
         "degenerateTriangles": 0,
-        "closedVolume": 224.74405096258323,
+        "closedVolume": 224.74405096258312,
         "bounds": {
           "minX": 18,
           "maxX": 22,
-          "minY": -9,
-          "maxY": 9,
-          "minZ": 69.5,
-          "maxZ": 73.5
+          "minY": -73.5,
+          "maxY": -69.5,
+          "minZ": 0,
+          "maxZ": 18
         }
       }
     ]

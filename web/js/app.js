@@ -136,8 +136,8 @@
       heightRatio: input.params.heightRatio,
       pendulumLength: input.geomLengthMm
     });
-    const encoded = stl.encodeBinarySTL(kit.assembly.triangles, 'coupled-pendulum-assembly');
-    download('coupled-pendulum-assembly.stl', new Blob([encoded], { type: 'model/stl' }));
+    const encoded = stl.encodeBinarySTL(kit.assembly.triangles, 'coupled-pendulum-assembly-preview');
+    download('coupled-pendulum-assembly-preview.stl', new Blob([encoded], { type: 'model/stl' }));
   }
 
   function exportSvg() {
